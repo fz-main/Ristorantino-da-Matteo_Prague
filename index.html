@@ -3,746 +3,750 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ristorantino da Matteo | Praha 7 – Holešovice</title>
+<title>Ristorantino da Matteo – Praha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
 <style>
-  @import url('[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,600&display=swap)');
-
   :root {
-    --gold: #c9a96e;
-    --gold-light: #e8c990;
-    --dark: #0d0d0d;
-    --dark2: #141414;
-    --dark3: #1a1a1a;
-    --cream: #f5f0e8;
-    --cream2: #ede6d8;
-    --white: #ffffff;
-    --text-muted: #888;
+    --cream: #f5efe6;
+    --warm: #f0e6d2;
+    --gold: #b8893a;
+    --gold-light: #d4a84b;
+    --dark: #1a1208;
+    --deep: #0d0a04;
+    --red: #8b1a1a;
+    --text: #2c1f0e;
+    --muted: #6b5a3e;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
   html { scroll-behavior: smooth; }
 
   body {
-    font-family: 'Inter', sans-serif;
-    background: var(--dark);
+    background: var(--deep);
     color: var(--cream);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
     overflow-x: hidden;
   }
 
   /* ─── LOADER ─── */
   #loader {
     position: fixed; inset: 0; z-index: 9999;
-    background: var(--dark);
-    display: flex; align-items: center; justify-content: center;
-    flex-direction: column;
-    transition: opacity 0.8s ease, visibility 0.8s ease;
+    background: var(--deep);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    transition: opacity .8s ease, visibility .8s ease;
   }
-  #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  #loader.hidden { opacity: 0; visibility: hidden; }
 
-  .loader-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 6vw, 4rem);
-    color: var(--gold);
-    letter-spacing: 0.15em;
-    opacity: 0;
-    transform: translateY(30px);
-    animation: loaderFadeIn 0.8s ease 0.3s forwards;
+  .loader-plate {
+    width: 120px; height: 120px;
+    border: 2px solid rgba(184,137,58,.3);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 1.4s linear infinite;
   }
-  .loader-sub {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(0.8rem, 2vw, 1.1rem);
-    color: var(--text-muted);
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    margin-top: 0.5rem;
-    opacity: 0;
-    animation: loaderFadeIn 0.8s ease 0.7s forwards;
-  }
-  .loader-line {
-    width: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    margin-top: 2rem;
-    animation: loaderLine 1.5s ease 1s forwards;
-  }
-  @keyframes loaderFadeIn {
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes loaderLine {
-    to { width: 200px; }
-  }
-
-  /* ─── CURSOR ─── */
-  .cursor {
-    width: 8px; height: 8px;
+  .loader-fork {
+    position: absolute;
+    width: 2px; height: 60px;
     background: var(--gold);
-    border-radius: 50%;
-    position: fixed;
-    pointer-events: none;
-    z-index: 9998;
-    transition: transform 0.1s ease;
-    transform: translate(-50%, -50%);
+    top: 50%; left: calc(50% - 18px);
+    transform-origin: top center;
+    transform: translateY(-10px) rotate(-15deg);
+    animation: forkWave 1.4s ease-in-out infinite;
   }
-  .cursor-ring {
-    width: 36px; height: 36px;
-    border: 1px solid rgba(201,169,110,0.5);
-    border-radius: 50%;
-    position: fixed;
-    pointer-events: none;
-    z-index: 9997;
-    transition: transform 0.25s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
-    transform: translate(-50%, -50%);
+  .loader-knife {
+    position: absolute;
+    width: 2px; height: 60px;
+    background: var(--gold);
+    top: 50%; left: calc(50% + 16px);
+    transform-origin: top center;
+    transform: translateY(-10px) rotate(15deg);
+    animation: forkWave 1.4s ease-in-out infinite reverse;
   }
-  @media (hover: none) { .cursor, .cursor-ring { display: none; } }
+  .loader-icon { position: relative; width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; }
+  .loader-text {
+    margin-top: 32px;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(.6rem,.9vw,.8rem);
+    letter-spacing: .4em;
+    color: var(--gold);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
 
-  /* ─── NAV ─── */
-  nav {
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes forkWave { 0%,100%{opacity:.4} 50%{opacity:1} }
+  @keyframes pulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+  /* ─── LANGUAGE SWITCHER ─── */
+  #lang-bar {
     position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-    padding: 1.2rem 2.5rem;
-    display: flex; align-items: center; justify-content: space-between;
-    transition: background 0.4s ease, backdrop-filter 0.4s ease, padding 0.4s ease;
+    display: flex; justify-content: flex-end; align-items: center;
+    padding: 12px 32px;
+    background: rgba(13,10,4,.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(184,137,58,.15);
+    transition: transform .4s ease;
+    gap: 8px;
   }
-  nav.scrolled {
-    background: rgba(13,13,13,0.92);
-    backdrop-filter: blur(20px);
-    padding: 0.8rem 2.5rem;
-    border-bottom: 1px solid rgba(201,169,110,0.15);
-  }
-  .nav-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.4rem;
-    color: var(--gold);
-    letter-spacing: 0.08em;
-    text-decoration: none;
-  }
-  .nav-links {
-    display: flex; gap: 2rem; list-style: none; align-items: center;
-  }
-  .nav-links a {
-    color: rgba(245,240,232,0.7);
-    text-decoration: none;
-    font-size: 0.8rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    transition: color 0.3s ease;
-    position: relative;
-  }
-  .nav-links a::after {
-    content: '';
-    position: absolute; bottom: -4px; left: 0;
-    width: 0; height: 1px;
-    background: var(--gold);
-    transition: width 0.3s ease;
-  }
-  .nav-links a:hover { color: var(--gold); }
-  .nav-links a:hover::after { width: 100%; }
+  #lang-bar.hidden { transform: translateY(-100%); }
 
-  .lang-switcher {
-    display: flex; gap: 0.4rem; align-items: center;
-  }
   .lang-btn {
-    background: none; border: 1px solid rgba(201,169,110,0.3);
-    color: rgba(245,240,232,0.5);
-    font-size: 0.65rem; letter-spacing: 0.1em;
-    padding: 0.3rem 0.5rem; border-radius: 3px;
-    cursor: pointer; transition: all 0.3s ease;
-    text-transform: uppercase; font-family: 'Inter', sans-serif;
+    background: none; border: 1px solid rgba(184,137,58,.3);
+    color: var(--muted); font-family: 'Cinzel', serif;
+    font-size: .65rem; letter-spacing: .12em;
+    padding: 5px 12px; cursor: pointer; border-radius: 2px;
+    transition: all .25s;
   }
-  .lang-btn.active, .lang-btn:hover {
-    border-color: var(--gold);
-    color: var(--gold);
-    background: rgba(201,169,110,0.1);
+  .lang-btn:hover, .lang-btn.active {
+    border-color: var(--gold); color: var(--gold);
+    background: rgba(184,137,58,.08);
   }
-
-  .burger {
-    display: none; flex-direction: column; gap: 5px;
-    background: none; border: none; cursor: pointer; padding: 5px;
-  }
-  .burger span {
-    display: block; width: 24px; height: 1px;
-    background: var(--gold); transition: all 0.3s ease;
-  }
-  .burger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-  .burger.open span:nth-child(2) { opacity: 0; }
-  .burger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-
-  .mobile-menu {
-    display: none; position: fixed; inset: 0; z-index: 999;
-    background: rgba(13,13,13,0.97);
-    backdrop-filter: blur(20px);
-    flex-direction: column; align-items: center; justify-content: center;
-    gap: 2rem;
-  }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu a {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.8rem, 5vw, 2.5rem);
-    color: var(--cream); text-decoration: none;
-    letter-spacing: 0.05em;
-    transition: color 0.3s ease;
-  }
-  .mobile-menu a:hover { color: var(--gold); }
-  .mobile-menu .lang-switcher { margin-top: 1rem; }
 
   /* ─── HERO ─── */
   #hero {
-    position: relative; height: 100vh; min-height: 600px;
-    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
     overflow: hidden;
   }
+
   .hero-bg {
     position: absolute; inset: 0;
     background:
-      radial-gradient(ellipse at 50% 60%, rgba(201,169,110,0.08) 0%, transparent 70%),
-      linear-gradient(180deg, rgba(13,13,13,0.3) 0%, rgba(13,13,13,0.7) 100%);
-    z-index: 1;
+      radial-gradient(ellipse 70% 60% at 50% 60%, rgba(139,26,26,.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(184,137,58,.1) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 80%, rgba(184,137,58,.08) 0%, transparent 60%),
+      #0d0a04;
+    z-index: 0;
   }
-  .hero-canvas {
-    position: absolute; inset: 0; z-index: 0;
+
+  /* Grain texture */
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: .5;
+    pointer-events: none;
   }
+
+  /* Animated lines */
+  .hero-lines {
+    position: absolute; inset: 0; z-index: 0; overflow: hidden;
+  }
+  .hero-lines::before, .hero-lines::after {
+    content: '';
+    position: absolute;
+    border: 1px solid rgba(184,137,58,.06);
+    border-radius: 50%;
+    animation: expandRing 6s ease-out infinite;
+  }
+  .hero-lines::before {
+    width: 600px; height: 600px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .hero-lines::after {
+    width: 900px; height: 900px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: 3s;
+  }
+  @keyframes expandRing {
+    0% { opacity: 0; transform: translate(-50%,-50%) scale(.6); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%,-50%) scale(1.2); }
+  }
+
   .hero-content {
-    position: relative; z-index: 2;
-    text-align: center; padding: 2rem;
-    max-width: 900px;
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 0 24px;
+    animation: heroReveal 1.6s cubic-bezier(.16,1,.3,1) both;
+    animation-delay: .5s;
   }
+  @keyframes heroReveal {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
   .hero-eyebrow {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(0.75rem, 1.5vw, 0.95rem);
-    letter-spacing: 0.5em;
-    text-transform: uppercase;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(.55rem,.7vw,.7rem);
+    letter-spacing: .5em;
     color: var(--gold);
-    opacity: 0;
-    transform: translateY(20px);
-    animation: heroEl 0.8s ease 2s forwards;
+    margin-bottom: 28px;
+    opacity: .85;
   }
+
   .hero-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(3rem, 9vw, 7rem);
-    line-height: 1.05;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(3.2rem, 9vw, 9rem);
+    line-height: .9;
     color: var(--cream);
-    margin: 0.5rem 0;
-    opacity: 0;
-    transform: translateY(30px);
-    animation: heroEl 0.9s ease 2.3s forwards;
+    margin-bottom: 16px;
   }
   .hero-title em {
     font-style: italic;
-    color: var(--gold);
+    color: var(--gold-light);
   }
-  .hero-divider {
-    display: flex; align-items: center; justify-content: center;
-    gap: 1rem; margin: 1.5rem 0;
-    opacity: 0;
-    animation: heroEl 0.8s ease 2.6s forwards;
-  }
-  .hero-divider::before, .hero-divider::after {
-    content: ''; flex: 1; max-width: 80px;
-    height: 1px; background: linear-gradient(90deg, transparent, var(--gold));
-  }
-  .hero-divider::after { background: linear-gradient(270deg, transparent, var(--gold)); }
-  .hero-divider span {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.2rem; color: var(--gold);
-  }
+
   .hero-subtitle {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-    color: rgba(245,240,232,0.7);
     font-style: italic;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: heroEl 0.8s ease 2.9s forwards;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: rgba(245,239,230,.55);
+    margin-bottom: 48px;
+    letter-spacing: .05em;
   }
-  .hero-cta {
-    display: inline-flex; gap: 1rem; margin-top: 2.5rem;
-    flex-wrap: wrap; justify-content: center;
-    opacity: 0;
-    animation: heroEl 0.8s ease 3.2s forwards;
+
+  .hero-divider {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; margin-bottom: 48px;
   }
-  .btn-primary {
-    padding: 0.9rem 2.5rem;
+  .hero-divider-line { flex: 0 0 60px; height: 1px; background: linear-gradient(to right, transparent, var(--gold)); }
+  .hero-divider-line:last-child { transform: scaleX(-1); }
+  .hero-divider-diamond {
+    width: 8px; height: 8px;
     background: var(--gold);
-    color: var(--dark);
-    border: none; border-radius: 2px;
-    font-size: 0.75rem; letter-spacing: 0.2em;
-    text-transform: uppercase; font-weight: 600;
-    cursor: pointer; text-decoration: none;
-    transition: all 0.3s ease;
-    font-family: 'Inter', sans-serif;
+    transform: rotate(45deg);
   }
-  .btn-primary:hover {
-    background: var(--gold-light);
-    transform: translateY(-2px);
-    box-shadow: 0 15px 40px rgba(201,169,110,0.3);
+
+  .hero-cta {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: .7rem;
+    letter-spacing: .25em;
+    color: var(--deep);
+    background: var(--gold);
+    padding: 14px 36px;
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    transition: all .3s ease;
+    position: relative;
+    overflow: hidden;
   }
-  .btn-outline {
-    padding: 0.9rem 2.5rem;
-    background: transparent;
-    color: var(--cream);
-    border: 1px solid rgba(245,240,232,0.3);
-    border-radius: 2px;
-    font-size: 0.75rem; letter-spacing: 0.2em;
-    text-transform: uppercase;
-    cursor: pointer; text-decoration: none;
-    transition: all 0.3s ease;
-    font-family: 'Inter', sans-serif;
+  .hero-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--cream);
+    transform: translateX(-101%);
+    transition: transform .4s ease;
   }
-  .btn-outline:hover {
-    border-color: var(--gold); color: var(--gold);
-    transform: translateY(-2px);
+  .hero-cta:hover::before { transform: translateX(0); }
+  .hero-cta span { position: relative; z-index: 1; }
+  .hero-cta:hover { color: var(--dark); }
+
+  .hero-rating {
+    margin-top: 60px;
+    display: flex; align-items: center; justify-content: center; gap: 20px;
   }
-  .hero-scroll {
-    position: absolute; bottom: 2rem; left: 50%;
+  .hero-stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; }
+  .hero-rating-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: .95rem;
+    color: var(--muted);
+  }
+
+  .scroll-indicator {
+    position: absolute; bottom: 32px; left: 50%;
     transform: translateX(-50%);
-    display: flex; flex-direction: column; align-items: center;
-    gap: 0.5rem; z-index: 2;
-    opacity: 0; animation: heroEl 0.8s ease 3.5s forwards;
-    cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    z-index: 1;
+    animation: fadeInUp 1s ease both;
+    animation-delay: 2s;
   }
-  .hero-scroll span {
-    font-size: 0.6rem; letter-spacing: 0.3em;
-    color: var(--text-muted); text-transform: uppercase;
+  .scroll-indicator span {
+    font-family: 'Cinzel', serif;
+    font-size: .5rem; letter-spacing: .3em;
+    color: rgba(184,137,58,.5);
   }
   .scroll-line {
     width: 1px; height: 50px;
-    background: linear-gradient(180deg, var(--gold), transparent);
-    animation: scrollPulse 2s ease infinite;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
   }
   @keyframes scrollPulse {
-    0%, 100% { opacity: 1; transform: scaleY(1); }
-    50% { opacity: 0.4; transform: scaleY(0.8); }
+    0%,100% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
   }
-  @keyframes heroEl {
-    to { opacity: 1; transform: translateY(0); }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
   }
 
-  /* ─── SECTIONS COMMON ─── */
+  /* ─── SECTIONS ─── */
   section { position: relative; overflow: hidden; }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(60px, 10vw, 120px) clamp(20px, 5vw, 60px);
+  }
+
   .section-label {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.75rem; letter-spacing: 0.5em;
-    text-transform: uppercase; color: var(--gold);
-    margin-bottom: 1rem; display: block;
+    font-family: 'Cinzel', serif;
+    font-size: .6rem;
+    letter-spacing: .5em;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
   }
+
   .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    line-height: 1.15;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.05;
     color: var(--cream);
-    margin-bottom: 1.5rem;
+    margin-bottom: 28px;
   }
-  .section-title em { font-style: italic; color: var(--gold); }
+  .section-title em { font-style: italic; color: var(--gold-light); }
 
-  .reveal {
-    opacity: 0; transform: translateY(40px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+  .section-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.8;
+    color: rgba(245,239,230,.65);
+    max-width: 600px;
   }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  .reveal-left {
-    opacity: 0; transform: translateX(-40px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-  .reveal-left.visible { opacity: 1; transform: translateX(0); }
-  .reveal-right {
-    opacity: 0; transform: translateX(40px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-  .reveal-right.visible { opacity: 1; transform: translateX(0); }
 
-  /* ─── ABOUT / INTRO ─── */
-  #about {
-    padding: clamp(5rem, 10vw, 9rem) clamp(1.5rem, 6vw, 6rem);
-    background: var(--dark2);
-  }
+  /* ─── ABOUT ─── */
+  #about { background: var(--deep); }
   .about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: clamp(2rem, 5vw, 6rem);
-    max-width: 1200px; margin: 0 auto;
+    gap: 80px;
     align-items: center;
   }
   .about-visual {
     position: relative;
   }
-  .about-img-frame {
+  .about-frame {
+    width: 100%;
+    aspect-ratio: 3/4;
+    border: 1px solid rgba(184,137,58,.25);
     position: relative;
-    aspect-ratio: 4/5;
-    background: var(--dark3);
-    border-radius: 4px;
     overflow: hidden;
-  }
-  .about-img-frame::before {
-    content: '';
-    position: absolute; inset: 0;
-    background:
-      linear-gradient(135deg, rgba(201,169,110,0.15) 0%, transparent 50%),
-      radial-gradient(ellipse at 30% 70%, rgba(201,169,110,0.1) 0%, transparent 60%);
-    z-index: 1;
-  }
-  .about-img-inner {
-    width: 100%; height: 100%;
+    background: linear-gradient(135deg, rgba(184,137,58,.06) 0%, rgba(139,26,26,.08) 100%);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Playfair Display', serif;
-    font-size: 8rem; color: rgba(201,169,110,0.15);
   }
-  .about-badge {
+  .about-frame-inner {
+    text-align: center;
+    padding: 40px;
+  }
+  .about-icon {
+    font-size: 5rem;
+    display: block;
+    margin-bottom: 16px;
+    opacity: .6;
+  }
+  .about-frame::before {
+    content: '';
     position: absolute;
-    bottom: -1.5rem; right: -1.5rem;
-    width: 120px; height: 120px;
+    top: -1px; left: -1px; right: -1px; bottom: -1px;
+    border: 1px solid rgba(184,137,58,.1);
+    transform: translate(12px, 12px);
+    z-index: -1;
+  }
+  .about-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: rgba(245,239,230,.5);
+    line-height: 1.7;
+  }
+  .about-rating-badge {
+    position: absolute; top: -20px; right: -20px;
+    width: 80px; height: 80px;
     background: var(--gold);
-    border-radius: 50%;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
-    z-index: 2;
+    color: var(--dark);
+    font-family: 'Cinzel', serif;
   }
-  .about-badge .year {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.6rem; font-weight: 700;
-    color: var(--dark); line-height: 1;
-  }
-  .about-badge .year-label {
-    font-size: 0.55rem; letter-spacing: 0.15em;
-    text-transform: uppercase; color: var(--dark);
-    opacity: 0.7;
-  }
-  .about-corner {
-    position: absolute; top: -1.5rem; left: -1.5rem;
-    width: 80px; height: 80px;
-    border-top: 2px solid var(--gold);
-    border-left: 2px solid var(--gold);
-  }
-  .about-text .section-title { margin-top: 0.5rem; }
-  .about-text p {
-    font-size: clamp(0.9rem, 1.5vw, 1.05rem);
-    line-height: 1.9;
-    color: rgba(245,240,232,0.65);
-    margin-bottom: 1.5rem;
-  }
-  .about-facts {
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 1.5rem; margin-top: 2.5rem;
-  }
-  .fact {
-    border-left: 2px solid var(--gold);
-    padding-left: 1.2rem;
-  }
-  .fact-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 2rem; color: var(--gold); line-height: 1;
-  }
-  .fact-label {
-    font-size: 0.75rem; color: var(--text-muted);
-    letter-spacing: 0.1em; margin-top: 0.2rem;
-    text-transform: uppercase;
+  .about-rating-badge .num { font-size: 1.6rem; font-weight: 600; line-height: 1; }
+  .about-rating-badge .lbl { font-size: .4rem; letter-spacing: .15em; }
+
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-visual { order: -1; }
+    .about-frame { aspect-ratio: 16/9; }
   }
 
   /* ─── ADVANTAGES ─── */
   #advantages {
-    padding: clamp(5rem, 10vw, 9rem) clamp(1.5rem, 6vw, 6rem);
-    background: var(--dark);
+    background: linear-gradient(180deg, var(--deep) 0%, #110e06 50%, var(--deep) 100%);
   }
-  .advantages-header {
-    text-align: center; max-width: 700px;
-    margin: 0 auto 4rem;
-  }
-  .adv-grid {
+  .advantages-header { text-align: center; margin-bottom: 80px; }
+  .advantages-header .section-text { margin: 0 auto; }
+
+  .advantages-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-    max-width: 1200px; margin: 0 auto;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
   }
+  @media (max-width: 900px) {
+    .advantages-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .advantages-grid { grid-template-columns: 1fr; }
+  }
+
   .adv-card {
-    background: var(--dark2);
-    border: 1px solid rgba(201,169,110,0.1);
-    border-radius: 4px;
-    padding: clamp(1.5rem, 3vw, 2.5rem);
-    transition: all 0.4s ease;
-    position: relative; overflow: hidden;
+    padding: 48px 36px;
+    background: rgba(184,137,58,.03);
+    border: 1px solid rgba(184,137,58,.1);
+    transition: all .4s ease;
+    position: relative;
+    overflow: hidden;
   }
   .adv-card::before {
     content: '';
-    position: absolute; top: 0; left: 0;
-    width: 0; height: 2px;
-    background: var(--gold);
-    transition: width 0.4s ease;
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform .4s ease;
   }
-  .adv-card:hover {
-    border-color: rgba(201,169,110,0.3);
-    transform: translateY(-6px);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
-  }
-  .adv-card:hover::before { width: 100%; }
-  .adv-icon {
-    font-size: 2rem; margin-bottom: 1.2rem;
+  .adv-card:hover { background: rgba(184,137,58,.06); }
+  .adv-card:hover::before { transform: scaleX(1); }
+
+  .adv-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: rgba(184,137,58,.12);
+    line-height: 1;
+    margin-bottom: 16px;
     display: block;
   }
-  .adv-card h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.2rem; color: var(--gold);
-    margin-bottom: 0.8rem;
+  .adv-icon { font-size: 1.8rem; margin-bottom: 16px; display: block; }
+  .adv-title {
+    font-family: 'Cinzel', serif;
+    font-size: .75rem;
+    letter-spacing: .15em;
+    color: var(--gold);
+    margin-bottom: 12px;
   }
-  .adv-card p {
-    font-size: 0.88rem; line-height: 1.8;
-    color: rgba(245,240,232,0.55);
+  .adv-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(245,239,230,.6);
   }
 
   /* ─── MENU ─── */
-  #menu {
-    padding: clamp(5rem, 10vw, 9rem) clamp(1.5rem, 6vw, 6rem);
-    background: var(--dark2);
-  }
-  .menu-header {
-    text-align: center; max-width: 700px;
-    margin: 0 auto 3rem;
-  }
+  #menu { background: var(--deep); }
+  .menu-header { text-align: center; margin-bottom: 80px; }
+
   .menu-tabs {
-    display: flex; justify-content: center;
-    gap: 0.5rem; flex-wrap: wrap; margin-bottom: 3rem;
+    display: flex; justify-content: center; flex-wrap: wrap;
+    gap: 2px; margin-bottom: 60px;
   }
-  .tab-btn {
-    padding: 0.6rem 1.5rem;
-    background: transparent;
-    border: 1px solid rgba(201,169,110,0.2);
-    color: rgba(245,240,232,0.5);
-    font-size: 0.7rem; letter-spacing: 0.2em;
-    text-transform: uppercase; border-radius: 2px;
-    cursor: pointer; transition: all 0.3s ease;
-    font-family: 'Inter', sans-serif;
+  .menu-tab {
+    background: none;
+    border: 1px solid rgba(184,137,58,.2);
+    color: var(--muted);
+    font-family: 'Cinzel', serif;
+    font-size: .6rem;
+    letter-spacing: .2em;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: all .25s;
   }
-  .tab-btn.active, .tab-btn:hover {
-    background: rgba(201,169,110,0.15);
-    border-color: var(--gold); color: var(--gold);
+  .menu-tab.active, .menu-tab:hover {
+    background: var(--gold);
+    color: var(--dark);
+    border-color: var(--gold);
   }
+
   .menu-panel { display: none; }
-  .menu-panel.active { display: block; }
-  .menu-list {
-    max-width: 800px; margin: 0 auto;
-    display: flex; flex-direction: column; gap: 0;
+  .menu-panel.active { display: block; animation: fadeIn .4s ease; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  .menu-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
   }
+  @media (max-width: 600px) {
+    .menu-items { grid-template-columns: 1fr; }
+  }
+
   .menu-item {
-    display: flex; align-items: baseline;
-    justify-content: space-between;
-    padding: 1.4rem 0;
-    border-bottom: 1px solid rgba(201,169,110,0.08);
-    gap: 1rem;
-    transition: all 0.3s ease;
+    padding: 28px 32px;
+    border-bottom: 1px solid rgba(184,137,58,.08);
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 16px;
+    transition: background .3s;
   }
-  .menu-item:hover .menu-item-name { color: var(--gold); }
-  .menu-item-info { flex: 1; }
+  .menu-item:hover { background: rgba(184,137,58,.03); }
   .menu-item-name {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1rem, 1.8vw, 1.15rem);
-    color: var(--cream); transition: color 0.3s ease;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 4px;
   }
   .menu-item-desc {
-    font-size: 0.78rem; color: var(--text-muted);
-    margin-top: 0.3rem; font-style: italic;
     font-family: 'Cormorant Garamond', serif;
-    font-size: 0.95rem;
+    font-style: italic;
+    font-size: .9rem;
+    color: var(--muted);
+    line-height: 1.5;
   }
-  .menu-dots {
-    flex: 1; border-bottom: 1px dotted rgba(201,169,110,0.2);
-    margin: 0 1rem; min-width: 20px;
-    margin-bottom: 0.3rem;
-  }
-  .menu-price {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.1rem; color: var(--gold);
-    white-space: nowrap;
-  }
-  .menu-special {
-    display: inline-block;
-    background: rgba(201,169,110,0.15);
+  .menu-item-price {
+    font-family: 'Cinzel', serif;
+    font-size: .8rem;
     color: var(--gold);
-    font-size: 0.6rem; letter-spacing: 0.15em;
-    text-transform: uppercase;
-    padding: 0.15rem 0.5rem; border-radius: 2px;
-    margin-left: 0.6rem; vertical-align: middle;
+    white-space: nowrap;
+    letter-spacing: .05em;
   }
 
-  /* ─── GALLERY ─── */
-  #gallery {
-    padding: clamp(5rem, 10vw, 9rem) clamp(1.5rem, 6vw, 6rem);
-    background: var(--dark);
+  .menu-note {
+    text-align: center;
+    margin-top: 48px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 1rem;
+    border: 1px solid rgba(184,137,58,.15);
+    padding: 20px 32px;
+    display: inline-block;
+    left: 50%; position: relative; transform: translateX(-50%);
   }
-  .gallery-header { text-align: center; margin-bottom: 3rem; }
-  .gallery-grid {
+
+  /* ─── ATMOSPHERE ─── */
+  #atmosphere {
+    background: linear-gradient(180deg, var(--deep) 0%, rgba(139,26,26,.06) 50%, var(--deep) 100%);
+    text-align: center;
+  }
+  .atm-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    line-height: 1.4;
+    color: var(--cream);
+    max-width: 800px;
+    margin: 0 auto 48px;
+    position: relative;
+  }
+  .atm-quote::before {
+    content: '\201C';
+    font-size: 8rem;
+    color: rgba(184,137,58,.12);
+    position: absolute;
+    top: -30px; left: -20px;
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1;
+  }
+
+  .atm-gallery {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: auto;
-    gap: 0.8rem;
-    max-width: 1200px; margin: 0 auto;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 3px;
+    margin-top: 60px;
   }
-  .gallery-item {
-    background: var(--dark3);
-    border-radius: 3px;
+  @media (max-width: 700px) {
+    .atm-gallery { grid-template-columns: 1fr 1fr; }
+    .atm-gallery .atm-cell:first-child { grid-column: span 2; }
+  }
+
+  .atm-cell {
+    aspect-ratio: 1;
+    background: rgba(184,137,58,.05);
+    border: 1px solid rgba(184,137,58,.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    color: rgba(184,137,58,.25);
+    transition: all .4s;
     overflow: hidden;
     position: relative;
-    cursor: pointer;
-    transition: transform 0.4s ease;
   }
-  .gallery-item:hover { transform: scale(1.02); z-index: 2; }
-  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
-  .gallery-item:nth-child(5) { grid-column: span 2; }
-  .gallery-placeholder {
-    width: 100%; padding-top: 100%;
-    position: relative;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .gallery-item:nth-child(1) .gallery-placeholder { padding-top: 60%; }
-  .gallery-item:nth-child(5) .gallery-placeholder { padding-top: 40%; }
-  .gallery-inner {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    background: linear-gradient(135deg, var(--dark3) 0%, #222 100%);
-    font-size: 3rem;
-    transition: all 0.4s ease;
-  }
-  .gallery-item:hover .gallery-inner {
-    background: linear-gradient(135deg, #222 0%, #2a2a2a 100%);
-  }
-  .gallery-overlay {
-    position: absolute; inset: 0;
-    background: rgba(13,13,13,0.7);
-    display: flex; align-items: flex-end; justify-content: flex-start;
-    padding: 1.5rem;
-    opacity: 0; transition: opacity 0.3s ease;
-  }
-  .gallery-item:hover .gallery-overlay { opacity: 1; }
-  .gallery-overlay span {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.1rem; font-style: italic;
-    color: var(--cream);
+  .atm-cell:first-child { grid-row: span 2; aspect-ratio: auto; }
+  .atm-cell:hover { border-color: rgba(184,137,58,.4); background: rgba(184,137,58,.08); }
+  .atm-cell-label {
+    position: absolute; bottom: 12px; left: 12px;
+    font-family: 'Cinzel', serif;
+    font-size: .5rem; letter-spacing: .2em;
+    color: var(--gold);
   }
 
-  /* ─── CONTACT ─── */
-  #contact {
-    padding: clamp(5rem, 10vw, 9rem) clamp(1.5rem, 6vw, 6rem);
-    background: var(--dark2);
-  }
+  /* ─── INFO / CONTACT ─── */
+  #contact { background: var(--deep); }
   .contact-grid {
-    display: grid; grid-template-columns: 1fr 1.5fr;
-    gap: clamp(2rem, 5vw, 5rem);
-    max-width: 1200px; margin: 0 auto;
-    align-items: start;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
   }
-  .contact-info h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 4vw, 3rem);
-    margin-bottom: 2rem; color: var(--cream);
+  @media (max-width: 768px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
   }
-  .contact-info h2 em { font-style: italic; color: var(--gold); }
-  .contact-detail {
-    display: flex; gap: 1rem;
-    margin-bottom: 1.8rem; align-items: flex-start;
+
+  .contact-info-block { margin-bottom: 36px; }
+  .contact-label {
+    font-family: 'Cinzel', serif;
+    font-size: .55rem;
+    letter-spacing: .4em;
+    color: var(--gold);
+    margin-bottom: 10px;
+    display: block;
+    opacity: .7;
   }
-  .contact-detail-icon {
-    width: 42px; height: 42px; flex-shrink: 0;
-    background: rgba(201,169,110,0.1);
-    border: 1px solid rgba(201,169,110,0.2);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1rem;
-  }
-  .contact-detail-text strong {
-    display: block; font-size: 0.7rem;
-    letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 0.3rem;
-  }
-  .contact-detail-text span {
-    font-size: 0.9rem; color: rgba(245,240,232,0.6);
+  .contact-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--cream);
     line-height: 1.6;
   }
+  .contact-value a {
+    color: inherit; text-decoration: none;
+    border-bottom: 1px solid rgba(184,137,58,.3);
+    transition: border-color .3s;
+  }
+  .contact-value a:hover { border-color: var(--gold); }
+
+  .hours-table { width: 100%; border-collapse: collapse; }
+  .hours-table tr { border-bottom: 1px solid rgba(184,137,58,.08); }
+  .hours-table td {
+    padding: 8px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: rgba(245,239,230,.7);
+  }
+  .hours-table td:last-child { text-align: right; color: var(--gold); }
+
+  /* ─── MAP ─── */
+  #map-section { background: var(--deep); padding: 0 0 80px; }
+  .map-header {
+    text-align: center;
+    padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 60px) clamp(30px, 4vw, 60px);
+  }
   .map-container {
-    border-radius: 4px;
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 60px);
+  }
+  .map-frame {
+    border: 1px solid rgba(184,137,58,.2);
     overflow: hidden;
-    border: 1px solid rgba(201,169,110,0.15);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    position: relative;
   }
-  .map-container iframe {
-    width: 100%; height: 420px;
-    border: none; display: block;
-    filter: grayscale(40%) contrast(0.9);
-    transition: filter 0.4s ease;
+  .map-frame::before {
+    content: '';
+    position: absolute; inset: 0;
+    border: 1px solid rgba(184,137,58,.08);
+    transform: translate(8px,8px);
+    z-index: -1;
   }
-  .map-container:hover iframe { filter: grayscale(0%) contrast(1); }
+  .map-frame iframe {
+    display: block;
+    width: 100%;
+    height: clamp(300px, 45vw, 520px);
+    border: none;
+    filter: grayscale(.3) sepia(.15);
+  }
 
   /* ─── FOOTER ─── */
   footer {
-    background: var(--dark);
-    border-top: 1px solid rgba(201,169,110,0.1);
-    padding: 3rem clamp(1.5rem, 6vw, 6rem);
+    background: var(--deep);
+    border-top: 1px solid rgba(184,137,58,.12);
+    padding: 48px clamp(20px, 5vw, 60px);
     text-align: center;
   }
   .footer-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.6rem; color: var(--gold);
-    letter-spacing: 0.1em; margin-bottom: 0.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 8px;
   }
-  .footer-address {
-    font-size: 0.8rem; color: var(--text-muted);
-    letter-spacing: 0.1em; margin-bottom: 2rem;
+  .footer-logo em { font-style: italic; color: var(--gold-light); }
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: .9rem;
+    color: var(--muted);
+    margin-bottom: 32px;
   }
   .footer-links {
-    display: flex; justify-content: center;
-    gap: 2rem; flex-wrap: wrap; list-style: none;
-    margin-bottom: 2rem;
+    display: flex; justify-content: center; flex-wrap: wrap;
+    gap: 24px; margin-bottom: 32px;
   }
   .footer-links a {
-    font-size: 0.7rem; letter-spacing: 0.15em;
-    text-transform: uppercase; color: rgba(245,240,232,0.4);
-    text-decoration: none; transition: color 0.3s ease;
+    font-family: 'Cinzel', serif;
+    font-size: .55rem;
+    letter-spacing: .25em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .25s;
   }
   .footer-links a:hover { color: var(--gold); }
   .footer-copy {
-    font-size: 0.7rem; color: rgba(245,240,232,0.2);
-    letter-spacing: 0.1em;
+    font-size: .75rem;
+    color: rgba(107,90,62,.5);
+    letter-spacing: .05em;
   }
-  .footer-divider {
-    width: 60px; height: 1px;
+
+  /* ─── ANIMATIONS / REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+  .reveal-delay-5 { transition-delay: .5s; }
+
+  /* Divider ornament */
+  .ornament {
+    display: flex; align-items: center; justify-content: center;
+    gap: 16px; margin: 0 auto 32px;
+    max-width: 200px;
+  }
+  .ornament-line { flex: 1; height: 1px; background: rgba(184,137,58,.3); }
+  .ornament-dot {
+    width: 5px; height: 5px;
     background: var(--gold);
-    margin: 1.5rem auto;
-    opacity: 0.4;
+    transform: rotate(45deg);
+    flex-shrink: 0;
   }
 
-  /* ─── RESPONSIVE ─── */
-  @media (max-width: 1024px) {
-    .about-grid { grid-template-columns: 1fr; }
-    .about-visual { order: -1; max-width: 400px; margin: 0 auto; }
-    .about-img-frame { aspect-ratio: 3/2; }
-    .contact-grid { grid-template-columns: 1fr; }
+  /* ─── RESERVATION BANNER ─── */
+  .reservation-banner {
+    background: linear-gradient(135deg, rgba(184,137,58,.12) 0%, rgba(139,26,26,.08) 100%);
+    border: 1px solid rgba(184,137,58,.2);
+    padding: 60px clamp(20px, 5vw, 80px);
+    text-align: center;
+    margin: 0 clamp(20px, 5vw, 60px) 80px;
+    max-width: 1200px;
+    margin-left: auto; margin-right: auto;
   }
-  @media (max-width: 768px) {
-    .nav-links { display: none; }
-    .burger { display: flex; }
-    .gallery-grid { grid-template-columns: 1fr 1fr; }
-    .gallery-item:nth-child(1) { grid-column: span 2; }
-    .gallery-item:nth-child(5) { grid-column: span 2; }
-    .adv-grid { grid-template-columns: 1fr; }
-    .about-facts { grid-template-columns: 1fr 1fr; }
-  }
+
+  /* ─── RESPONSIVE TWEAKS ─── */
   @media (max-width: 480px) {
-    .hero-title { font-size: clamp(2.2rem, 12vw, 3.5rem); }
-    .gallery-grid { grid-template-columns: 1fr; }
-    .gallery-item:nth-child(1),
-    .gallery-item:nth-child(5) { grid-column: span 1; }
-    .about-facts { grid-template-columns: 1fr; }
-    .menu-tabs { gap: 0.3rem; }
-    .tab-btn { padding: 0.5rem 0.9rem; font-size: 0.65rem; }
-  }
-
-  /* ─── PARTICLE CANVAS ─── */
-  #heroCanvas {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-  }
-
-  /* ─── AMBIENT BG ─── */
-  .ambient-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    pointer-events: none;
+    .hero-title { font-size: 2.8rem; }
+    .lang-btn { font-size: .55rem; padding: 4px 8px; }
+    #lang-bar { padding: 10px 16px; }
+    .section-inner { padding: 60px 20px; }
+    .adv-card { padding: 32px 24px; }
+    .menu-item { padding: 20px 16px; }
+    .atm-gallery { gap: 2px; }
   }
 </style>
 </head>
@@ -750,107 +754,86 @@
 
 <!-- LOADER -->
 <div id="loader">
-  <div class="loader-logo">M</div>
-  <div class="loader-sub">Ristorantino da Matteo</div>
-  <div class="loader-line"></div>
+  <div class="loader-icon">
+    <div class="loader-plate"></div>
+    <div class="loader-fork"></div>
+    <div class="loader-knife"></div>
+  </div>
+  <p class="loader-text" id="loader-text">BENVENUTI</p>
 </div>
 
-<!-- CURSOR -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
-<!-- NAV -->
-<nav id="nav">
-  <a href="#hero" class="nav-logo">da Matteo</a>
-  <ul class="nav-links">
-    <li><a href="#about" class="nav-link" data-i18n="nav_about">O nás</a></li>
-    <li><a href="#advantages" class="nav-link" data-i18n="nav_adv">Výhody</a></li>
-    <li><a href="#menu" class="nav-link" data-i18n="nav_menu">Menu</a></li>
-    <li><a href="#gallery" class="nav-link" data-i18n="nav_gallery">Galerie</a></li>
-    <li><a href="#contact" class="nav-link" data-i18n="nav_contact">Kontakt</a></li>
-  </ul>
-  <div class="lang-switcher">
-    <button class="lang-btn active" onclick="setLang('cs')">CS</button>
-    <button class="lang-btn" onclick="setLang('en')">EN</button>
-    <button class="lang-btn" onclick="setLang('de')">DE</button>
-    <button class="lang-btn" onclick="setLang('ru')">RU</button>
-  </div>
-  <button class="burger" id="burger" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
+<!-- LANGUAGE BAR -->
+<nav id="lang-bar">
+  <button class="lang-btn active" onclick="setLang('cs')">CZ</button>
+  <button class="lang-btn" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" onclick="setLang('de')">DE</button>
+  <button class="lang-btn" onclick="setLang('ru')">RU</button>
 </nav>
-
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#about" class="mobile-link" data-i18n="nav_about">O nás</a>
-  <a href="#advantages" class="mobile-link" data-i18n="nav_adv">Výhody</a>
-  <a href="#menu" class="mobile-link" data-i18n="nav_menu">Menu</a>
-  <a href="#gallery" class="mobile-link" data-i18n="nav_gallery">Galerie</a>
-  <a href="#contact" class="mobile-link" data-i18n="nav_contact">Kontakt</a>
-  <div class="lang-switcher" style="margin-top:1rem;">
-    <button class="lang-btn active" onclick="setLang('cs')">CS</button>
-    <button class="lang-btn" onclick="setLang('en')">EN</button>
-    <button class="lang-btn" onclick="setLang('de')">DE</button>
-    <button class="lang-btn" onclick="setLang('ru')">RU</button>
-  </div>
-</div>
 
 <!-- HERO -->
 <section id="hero">
-  <canvas id="heroCanvas" class="hero-canvas"></canvas>
   <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
   <div class="hero-content">
-    <span class="hero-eyebrow" data-i18n="hero_eyebrow">Praha 7 – Holešovice · Ristorante Italiano</span>
-    <h1 class="hero-title">Ristorantino<br><em>da Matteo</em></h1>
-    <div class="hero-divider"><span>✦</span></div>
-    <p class="hero-subtitle" data-i18n="hero_sub">Pravá italská kuchyně v srdci Prahy</p>
-    <div class="hero-cta">
-      <a href="#menu" class="btn-primary" data-i18n="hero_btn1">Prohlédnout menu</a>
-      <a href="#contact" class="btn-outline" data-i18n="hero_btn2">Jak nás najít</a>
+    <p class="hero-eyebrow" data-i18n="hero.eyebrow">ITALSKÁ RESTAURACE · PRAHA 7 · HOLEŠOVICE</p>
+    <h1 class="hero-title">
+      Ristoran<em>tino</em><br>da Matteo
+    </h1>
+    <p class="hero-subtitle" data-i18n="hero.subtitle">Trocha Itálie na Letné</p>
+    <div class="hero-divider">
+      <div class="hero-divider-line"></div>
+      <div class="hero-divider-diamond"></div>
+      <div class="hero-divider-line"></div>
+    </div>
+    <a href="#about" class="hero-cta"><span data-i18n="hero.cta">OBJEVIT PŘÍBĚH</span></a>
+    <div class="hero-rating">
+      <div class="hero-stars">★★★★★</div>
+      <div class="hero-rating-text">4.7 · Google · 848 <span data-i18n="hero.reviews">recenzí</span></div>
     </div>
   </div>
-  <div class="hero-scroll" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
-    <span data-i18n="scroll_down">Rolovat dolů</span>
+  <div class="scroll-indicator">
+    <span data-i18n="hero.scroll">SCROLL</span>
     <div class="scroll-line"></div>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section id="about">
-  <div class="about-grid">
-    <div class="about-visual reveal-left">
-      <div class="about-corner"></div>
-      <div class="about-img-frame">
-        <div class="about-img-inner">M</div>
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-frame">
+          <div class="about-frame-inner">
+            <span class="about-icon">🍝</span>
+            <p class="about-quote" data-i18n="about.quote">"Každý den nové menu,<br>psané rukou, vyprávěné srdcem."</p>
+          </div>
+        </div>
+        <div class="about-rating-badge">
+          <span class="num">4.7</span>
+          <span class="lbl">GOOGLE</span>
+        </div>
       </div>
-      <div class="about-badge">
-        <span class="year">2014</span>
-        <span class="year-label">Holešovice</span>
-      </div>
-    </div>
-    <div class="about-text reveal-right">
-      <span class="section-label" data-i18n="about_label">Náš příběh</span>
-      <h2 class="section-title" data-i18n="about_title">Říma <em>chuť</em><br>v Praze</h2>
-      <p data-i18n="about_p1">Malý černý štít s písmenem M vás přivítá na Jirečkově ulici nedaleko Národního technického muzea. Za ním se ukrývá útulná suterénní restaurace, kde těstoviny a mořské plody chutnají přesně tak jako v Itálii.</p>
-      <p data-i18n="about_p2">Za Ristorantino da Matteo stojí Matteo Brogi – rodák z Říma – a jeho český obchodní partner Ondřej Smejkal. Poznali se v restauraci Emanuela Ridiho, kde oba pracovali, a svůj společný sen o autentické italské kuchyni proměnili v realitu.</p>
-      <p data-i18n="about_p3">Na zdech visí fotografie Vlastislava Macháčka, u baru místo klasických židlí stojí gymnastický kůň – a na talíři vás čekají chutě, které v jiných italských restauracích nenajdete.</p>
-      <div class="about-facts">
-        <div class="fact">
-          <div class="fact-num" data-i18n="fact1_n">100%</div>
-          <div class="fact-label" data-i18n="fact1_l">Italské suroviny</div>
+      <div class="about-text">
+        <span class="section-label reveal" data-i18n="about.label">NÁŠ PŘÍBĚH</span>
+        <h2 class="section-title reveal reveal-delay-1">
+          <em data-i18n="about.title1">Autentická</em><br><span data-i18n="about.title2">italská kuchyně</span>
+        </h2>
+        <div class="ornament reveal reveal-delay-2">
+          <div class="ornament-line"></div>
+          <div class="ornament-dot"></div>
+          <div class="ornament-line"></div>
         </div>
-        <div class="fact">
-          <div class="fact-num" data-i18n="fact2_n">Řím</div>
-          <div class="fact-label" data-i18n="fact2_l">Inspirace kuchyně</div>
-        </div>
-        <div class="fact">
-          <div class="fact-num" data-i18n="fact3_n">Holešovice</div>
-          <div class="fact-label" data-i18n="fact3_l">Praha 7</div>
-        </div>
-        <div class="fact">
-          <div class="fact-num" data-i18n="fact4_n">Unikátní</div>
-          <div class="fact-label" data-i18n="fact4_l">Receptury</div>
-        </div>
+        <p class="section-text reveal reveal-delay-3" data-i18n="about.text1">
+          Rodinný podnik s duší. Každé roční období přináší nové menu sestavované s péčí a respektem k italské tradici. Matteo osobně přichází ke stolu a vysvětluje každý pokrm.
+        </p>
+        <br>
+        <p class="section-text reveal reveal-delay-4" data-i18n="about.text2">
+          Čerstvé ryby, mořské plody, kvalitní masa, ručně vyráběná pasta, domácí dezerty. Zelenina z vlastní farmy na Šumavě. Italská vína, grappa, limoncello.
+        </p>
+        <br>
+        <p class="section-text reveal reveal-delay-5" style="color:rgba(184,137,58,.7); font-style:italic;" data-i18n="about.dogs">
+          🐾 Psi jsou vítáni · 🌿 Zahrada pro děti
+        </p>
       </div>
     </div>
   </div>
@@ -858,41 +841,47 @@
 
 <!-- ADVANTAGES -->
 <section id="advantages">
-  <div style="max-width:1200px;margin:0 auto;">
-    <div class="advantages-header reveal">
-      <span class="section-label" data-i18n="adv_label">Proč my</span>
-      <h2 class="section-title" data-i18n="adv_title">Co nás dělá <em>výjimečnými</em></h2>
+  <div class="section-inner">
+    <div class="advantages-header">
+      <span class="section-label reveal" data-i18n="adv.label">PROČ MY</span>
+      <h2 class="section-title reveal reveal-delay-1" data-i18n="adv.title">Co nás <em>odlišuje</em></h2>
     </div>
-    <div class="adv-grid">
-      <div class="adv-card reveal" style="transition-delay:0.1s">
-        <span class="adv-icon">🍝</span>
-        <h3 data-i18n="adv1_title">Autentická římská kuchyně</h3>
-        <p data-i18n="adv1_desc">Recepty vychází přímo z kulinárních tradic Říma. Matteo vám přiblíží chutě, které zná z dětství.</p>
+    <div class="advantages-grid">
+      <div class="adv-card reveal">
+        <span class="adv-num">01</span>
+        <span class="adv-icon">✍️</span>
+        <div class="adv-title" data-i18n="adv1.title">MENU PSANÉ RUKOU</div>
+        <p class="adv-text" data-i18n="adv1.text">Každý den nový jídelní lístek psaný italsky. Matteo vám ho u stolu přeloží a s vášní popíše každý pokrm.</p>
       </div>
-      <div class="adv-card reveal" style="transition-delay:0.2s">
+      <div class="adv-card reveal reveal-delay-1">
+        <span class="adv-num">02</span>
         <span class="adv-icon">🐟</span>
-        <h3 data-i18n="adv2_title">Čerstvé mořské plody</h3>
-        <p data-i18n="adv2_desc">Mořské plody a ryby jsou základem jídelníčku. Rybí tatarák připravíme z mečouna s mátou a pistáciemi.</p>
+        <div class="adv-title" data-i18n="adv2.title">ČERSTVÉ INGREDIENCE</div>
+        <p class="adv-text" data-i18n="adv2.text">Ryby a mořské plody každý den čerstvé. Vlastní zelenina z farmy na Šumavě. Žádné kompromisy v kvalitě.</p>
       </div>
-      <div class="adv-card reveal" style="transition-delay:0.3s">
-        <span class="adv-icon">✨</span>
-        <h3 data-i18n="adv3_title">Originální kombinace</h3>
-        <p data-i18n="adv3_desc">Špagety s mušlemi a cizrnou, fialové pesto z červeného zelí a mandlí – hledáte originalitu, ne kopie.</p>
+      <div class="adv-card reveal reveal-delay-2">
+        <span class="adv-num">03</span>
+        <span class="adv-icon">🗓️</span>
+        <div class="adv-title" data-i18n="adv3.title">SEZÓNNÍ KUCHYNĚ</div>
+        <p class="adv-text" data-i18n="adv3.text">Menu se mění každou sezónu. Vaříme to, co Itálie právě nabízí – s respektem k přírodě a cyklu roku.</p>
       </div>
-      <div class="adv-card reveal" style="transition-delay:0.4s">
+      <div class="adv-card reveal reveal-delay-3">
+        <span class="adv-num">04</span>
         <span class="adv-icon">🍷</span>
-        <h3 data-i18n="adv4_title">Italská vína</h3>
-        <p data-i18n="adv4_desc">Pečlivě sestavený výběr italských vín, který perfektně doplní každý chod vašeho večera.</p>
+        <div class="adv-title" data-i18n="adv4.title">ITALSKÁ VÍNA</div>
+        <p class="adv-text" data-i18n="adv4.text">Pečlivě vybraná italská vína, grappa a limoncello. Prosecco, Avignonesi Nobile a mnoho dalších.</p>
       </div>
-      <div class="adv-card reveal" style="transition-delay:0.5s">
-        <span class="adv-icon">🏛️</span>
-        <h3 data-i18n="adv5_title">Unikátní atmosféra</h3>
-        <p data-i18n="adv5_desc">Suterénní prostor s fotografiemi, gymnastickým koněm u baru a přátelskou atmosférou, kde snadno potkáte majitele.</p>
+      <div class="adv-card reveal reveal-delay-4">
+        <span class="adv-num">05</span>
+        <span class="adv-icon">🏡</span>
+        <div class="adv-title" data-i18n="adv5.title">RODINNÁ ATMOSFÉRA</div>
+        <p class="adv-text" data-i18n="adv5.text">Skrytý klenot Letné. Malý, osobní, útulný. Budete se cítit jako na večeři u přátel – v Itálii.</p>
       </div>
-      <div class="adv-card reveal" style="transition-delay:0.6s">
-        <span class="adv-icon">📍</span>
-        <h3 data-i18n="adv6_title">Holešovice – skrytý klenot</h3>
-        <p data-i18n="adv6_desc">Nenápadná ulice blízko Národního technického muzea. Místo, které znají ti, kdo hledají skutečný zážitek.</p>
+      <div class="adv-card reveal reveal-delay-5">
+        <span class="adv-num">06</span>
+        <span class="adv-icon">⭐</span>
+        <div class="adv-title" data-i18n="adv6.title">4.7 NA GOOGLE</div>
+        <p class="adv-text" data-i18n="adv6.text">Přes 848 recenzí, nejlepší italská restaurace v Praze podle stovek spokojených hostů z celého světa.</p>
       </div>
     </div>
   </div>
@@ -900,249 +889,742 @@
 
 <!-- MENU -->
 <section id="menu">
-  <div style="max-width:1200px;margin:0 auto;">
-    <div class="menu-header reveal">
-      <span class="section-label" data-i18n="menu_label">Jídelní lístek</span>
-      <h2 class="section-title" data-i18n="menu_title">Naše <em>menu</em></h2>
+  <div class="section-inner">
+    <div class="menu-header">
+      <span class="section-label reveal" data-i18n="menu.label">NABÍDKA</span>
+      <h2 class="section-title reveal reveal-delay-1"><em data-i18n="menu.title1">Naše</em> <span data-i18n="menu.title2">menu</span></h2>
+      <p class="section-text reveal reveal-delay-2" style="margin:0 auto;" data-i18n="menu.subtitle">Sezónní degustační menu — každý den jinak. Níže uvádíme typické pokrmy.</p>
     </div>
+
     <div class="menu-tabs reveal">
-      <button class="tab-btn active" onclick="switchTab('pasta')" data-i18n="tab_pasta">Těstoviny</button>
-      <button class="tab-btn" onclick="switchTab('sea')" data-i18n="tab_sea">Mořské plody</button>
-      <button class="tab-btn" onclick="switchTab('starters')" data-i18n="tab_starters">Předkrmy</button>
-      <button class="tab-btn" onclick="switchTab('desserts')" data-i18n="tab_desserts">Dezerty</button>
-      <button class="tab-btn" onclick="switchTab('wine')" data-i18n="tab_wine">Vína</button>
+      <button class="menu-tab active" onclick="showTab('antipasti')" data-i18n="tab.antipasti">ANTIPASTI</button>
+      <button class="menu-tab" onclick="showTab('pasta')" data-i18n="tab.pasta">PASTA</button>
+      <button class="menu-tab" onclick="showTab('secondi')" data-i18n="tab.secondi">SECONDI</button>
+      <button class="menu-tab" onclick="showTab('dolci')" data-i18n="tab.dolci">DOLCI</button>
+      <button class="menu-tab" onclick="showTab('vino')" data-i18n="tab.vino">VINO</button>
     </div>
 
-    <div id="tab-pasta" class="menu-panel active reveal">
-      <div class="menu-list">
+    <div id="panel-antipasti" class="menu-panel active reveal">
+      <div class="menu-items">
         <div class="menu-item">
-          <div class="menu-item-info">
-            <div class="menu-item-name" data-i18n="m_p1_n">Spaghetti alle vongole e ceci <span class="menu-special" data-i18n="special">Speciál</span></div>
-            <div class="menu-item-desc" data-i18n="m_p1_d">Špagety s mušlemi, cizrnou, česnekem a bílým vínem</div>
+          <div>
+            <div class="menu-item-name">Carpaccio di polpo</div>
+            <div class="menu-item-desc" data-i18n="m.octopus">Carpaccio z chobotnice, kapary, citron</div>
           </div>
-          <div class="menu-dots"></div>
-          <div class="menu-price">295 Kč</div>
+          <div class="menu-item-price">290 Kč</div>
         </div>
         <div class="menu-item">
-          <div class="menu-item-info">
-            <div class="menu-item-name" data-i18n="m_p2_n">Cacio e Pepe</div>
-            <div class="menu-item-desc" data-i18n="m_p2_d">Tonnarelli, pecorino romano, černý pepř – klasika z Říma</div>
+          <div>
+            <div class="menu-item-name">Tonno e fagioli</div>
+            <div class="menu-item-desc" data-i18n="m.tuna">Čerstvý tuňák, toskánské fazole</div>
           </div>
-          <div class="menu-dots"></div>
-          <div class="menu-price">245 Kč</div>
+          <div class="menu-item-price">320 Kč</div>
         </div>
         <div class="menu-item">
-          <div class="menu-item-info">
-            <div class="menu-item-name" data-i18n="m_p3_n">Amatriciana</div>
-            <div class="menu-item-desc" data-i18n="m_p3_d">Bucatini, guanciale, pelati, pecorino</div>
+          <div>
+            <div class="menu-item-name">Burrata pugliese</div>
+            <div class="menu-item-desc" data-i18n="m.burrata">Čerstvá burrata, rajčata, bazalka, olivový olej</div>
           </div>
-          <div class="menu-dots"></div>
-          <div class="menu-price">265 Kč</div>
+          <div class="menu-item-price">280 Kč</div>
         </div>
         <div class="menu-item">
-          <div class="menu-item-info">
-            <div class="menu-item-name" data-i18n="m_p4_n">Pasta al Pesto Viola <span class="menu-special" data-i18n="special">Speciál</span></div>
-            <div class="menu-item-desc" data-i18n="m_p4_d">Fialové pesto z červeného zelí a mandlí, rigatoni</div>
+          <div>
+            <div class="menu-item-name">Antipasto misto</div>
+            <div class="menu-item-desc" data-i18n="m.misto">Výběr italských studených předkrmů</div>
           </div>
-          <div class="menu-dots"></div>
-          <div class="menu-price">255 Kč</div>
-        </div>
-        <div class="menu-item">
-          <div class="menu-item-info">
-            <div class="menu-item-name" data-i18n="m_p5_n">Carbonara</div>
-            <div class="menu-item-desc" data-i18n="m_p5_d">Rigatoni, guanciale, vajíčko, pecorino – žádná smetana</div>
-          </div>
-          <div class="menu-dots"></div>
-          <div class="menu-price">275 Kč</div>
+          <div class="menu-item-price">350 Kč</div>
         </div>
       </div>
     </div>
 
-    <div id="tab-sea" class="menu-panel reveal">
-      <div class="menu-list">
+    <div id="panel-pasta" class="menu-panel">
+      <div class="menu-items">
         <div class="menu-item">
-          <div class="menu-item-info">
-            <div class="menu-item-name" data-i18n="m_s1_n">Tartare di Pesce Spada <span class="menu-special" data-i18n="special">Speciál</span></div>
-            <div class="menu-item-desc" data-i18n="m_s1_d">Tatarák z mečouna s mátou, pistáciemi a citronem</div>
+          <div>
+            <div class="menu-item-name">Spaghetti carbonara</div>
+            <div class="menu-item-desc" data-i18n="m.carbonara">Vejce, pecorino, guanciale, černý pepř — originál</div>
           </div>
-          <div class="menu-dots"></div>
-          <div class="menu-price">345 Kč</div>
+          <div class="menu-item-price">380 Kč</div>
         </div>
         <div class="menu-item">
-          <div class="menu-item-info">
-            <div class="menu-item-name" data-i18n="m_s2_n">Zuppa di Cozze</div>
-            <div class="menu-item-desc" data-i18n="m_s2_d">Polévka z mušlí s rajčaty, chilli a bruschettou</div>
+          <div>
+            <div class="menu-item-name">Tagliatelle al ragù</div>
+            <div class="menu-item-desc" data-i18n="m.ragu">Domácí pasta, pomalu vařené hovězí, Bolognese</div>
           </div>
-          <div class="menu-dots"></div>
-          <div class="menu-price">295 Kč</div>
+          <div class="menu-item-price">390 Kč</div>
         </div>
         <div class="menu-item">
-          <div class="menu-item-info">
-            <div class="menu-item-name" data-i18n="m_s3_n">Branzino al forno</div>
-            <div class="menu-item-desc" data-i18n="m_s3_d">Pečený mořský vlk s olivovým olejem a bylinkami</div>
+          <div>
+            <div class="menu-item-name">Linguine ai frutti di mare</div>
+            <div class="menu-item-desc" data-i18n="m.seafood">Čerstvé mořské plody, bílé víno, chili, petržel</div>
           </div>
-          <div class="menu-dots"></div>
-          <div class="menu-price">425 Kč</div>
+          <div class="menu-item-price">460 Kč</div>
         </div>
         <div class="menu-item">
-          <div class="menu-item-info">
-            <div class="menu-item-name" data-i18n="m_s4_n">Gamberoni all'aglio</div>
-            <div class="menu-item-desc" data-i18n="m_s4_d">Krevety na česneku a bílém víně s ciabattou</div>
+          <div>
+            <div class="menu-item-name">Ravioli di ricotta e spinaci</div>
+            <div class="menu-item-desc" data-i18n="m.ravioli">Ručně vyráběné ravioli, ricotta, špenát, máslo, šalvěj</div>
           </div>
-          <div class="menu-dots"></div>
-          <div class="menu-price">385 Kč</div>
+          <div class="menu-item-price">370 Kč</div>
         </div>
       </div>
     </div>
 
-    <div id="tab-starters" class="menu-panel reveal">
-      <div class="menu-list">
+    <div id="panel-secondi" class="menu-panel">
+      <div class="menu-items">
         <div class="menu-item">
-          <div class="menu-item-info">
-            <div class="menu-item-name" data-i18n="m_a1_n">Bruschetta al Pomodoro</div>
-            <div class="menu-item-desc" data-i18n="m_a1_d">Opečený chléb s rajčaty, bazalkou a extra panenským olejem</div>
+          <div>
+            <div class="menu-item-name">Branzino al forno</div>
+            <div class="menu-item-desc" data-i18n="m.branzino">Pečený mořský vlk, bylinky, olivový olej, citrón</div>
           </div>
-          <div class="menu-dots"></div>
-          <div class="menu-price">145 Kč</div>
+          <div class="menu-item-price">590 Kč</div>
         </div>
         <div class="menu-item">
-          <div class="menu-item-info">
-            <div class="menu-item-name" data-i18n="m_a2_n">Antipasto Misto</div>
-            <div class="menu-item-desc" data-i18n="m_a2_d">Výběr italských uzenin, oliv a čerstvé mozzarelly</div>
+          <div>
+            <div class="menu-item-name">Filetto di manzo</div>
+            <div class="menu-item-desc" data-i18n="m.filetto">Hovězí svíčková, omáčka z červeného vína, pečená zelenina</div>
           </div>
-          <div class="menu-dots"></div>
-          <div class="menu-price">295 Kč</div>
+          <div class="menu-item-price">650 Kč</div>
         </div>
         <div class="menu-item">
-          <div class="menu-item-info">
-            <div class="menu-item-name" data-i18n="m_a3_n">Burrata con Prosciutto</div>
-            <div class="menu-item-desc" data-i18n="m_a3_d">Čerstvá burrata s prosciuttem crudo a rukolou</div>
+          <div>
+            <div class="menu-item-name">Gamberi alla griglia</div>
+            <div class="menu-item-desc" data-i18n="m.gamberi">Grilované krevety na česneku s bylinkami</div>
           </div>
-          <div class="menu-dots"></div>
-          <div class="menu-price">325 Kč</div>
-        </div>
-      </div>
-    </div>
-
-    <div id="tab-desserts" class="menu-panel reveal">
-      <div class="menu-list">
-        <div class="menu-item">
-          <div class="menu-item-info">
-            <div class="menu-item-name" data-i18n="m_d1_n">Tiramisù</div>
-            <div class="menu-item-desc" data-i18n="m_d1_d">Klasický italský dezert podle rodinného receptu</div>
-          </div>
-          <div class="menu-dots"></div>
-          <div class="menu-price">155 Kč</div>
+          <div class="menu-item-price">520 Kč</div>
         </div>
         <div class="menu-item">
-          <div class="menu-item-info">
-            <div class="menu-item-name" data-i18n="m_d2_n">Panna Cotta</div>
-            <div class="menu-item-desc" data-i18n="m_d2_d">S lesním ovocem a coulis z malin</div>
+          <div>
+            <div class="menu-item-name">Saltimbocca alla romana</div>
+            <div class="menu-item-desc" data-i18n="m.saltimbocca">Telecí, prosciutto, šalvěj, bílé víno</div>
           </div>
-          <div class="menu-dots"></div>
-          <div class="menu-price">135 Kč</div>
-        </div>
-        <div class="menu-item">
-          <div class="menu-item-info">
-            <div class="menu-item-name" data-i18n="m_d3_n">Gelato Artigianale</div>
-            <div class="menu-item-desc" data-i18n="m_d3_d">Domácí zmrzlina – 2 kopečky dle denní nabídky</div>
-          </div>
-          <div class="menu-dots"></div>
-          <div class="menu-price">115 Kč</div>
+          <div class="menu-item-price">580 Kč</div>
         </div>
       </div>
     </div>
 
-    <div id="tab-wine" class="menu-panel reveal">
-      <div class="menu-list">
+    <div id="panel-dolci" class="menu-panel">
+      <div class="menu-items">
         <div class="menu-item">
-          <div class="menu-item-info">
-            <div class="menu-item-name" data-i18n="m_w1_n">Pinot Grigio delle Venezie</div>
-            <div class="menu-item-desc" data-i18n="m_w1_d">Suché bílé víno · sklenice / láhev</div>
+          <div>
+            <div class="menu-item-name">Tiramisù della casa</div>
+            <div class="menu-item-desc" data-i18n="m.tiramisu">Domácí tiramisu podle receptu Mattea</div>
           </div>
-          <div class="menu-dots"></div>
-          <div class="menu-price">85 / 380 Kč</div>
+          <div class="menu-item-price">180 Kč</div>
         </div>
         <div class="menu-item">
-          <div class="menu-item-info">
-            <div class="menu-item-name" data-i18n="m_w2_n">Chianti Classico DOCG</div>
-            <div class="menu-item-desc" data-i18n="m_w2_d">Červené víno z Toskánska · sklenice / láhev</div>
+          <div>
+            <div class="menu-item-name">Panna cotta al caramello</div>
+            <div class="menu-item-desc" data-i18n="m.pannacotta">Panna cotta s karamelem a sezonním ovocem</div>
           </div>
-          <div class="menu-dots"></div>
-          <div class="menu-price">95 / 420 Kč</div>
+          <div class="menu-item-price">160 Kč</div>
         </div>
         <div class="menu-item">
-          <div class="menu-item-info">
-            <div class="menu-item-name" data-i18n="m_w3_n">Prosecco DOC</div>
-            <div class="menu-item-desc" data-i18n="m_w3_d">Šumivé víno z oblasti Conegliano</div>
+          <div>
+            <div class="menu-item-name">Cannoli siciliani</div>
+            <div class="menu-item-desc" data-i18n="m.cannoli">Sicilské cannoli s ricottou a pistáciemi</div>
           </div>
-          <div class="menu-dots"></div>
-          <div class="menu-price">90 / 390 Kč</div>
+          <div class="menu-item-price">150 Kč</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Gelato artigianale</div>
+            <div class="menu-item-desc" data-i18n="m.gelato">Domácí zmrzlina, výběr chutí</div>
+          </div>
+          <div class="menu-item-price">130 Kč</div>
         </div>
       </div>
+    </div>
+
+    <div id="panel-vino" class="menu-panel">
+      <div class="menu-items">
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Prosecco DOC</div>
+            <div class="menu-item-desc" data-i18n="m.prosecco">Sklenka / láhev</div>
+          </div>
+          <div class="menu-item-price">90 / 490 Kč</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Avignonesi Nobile</div>
+            <div class="menu-item-desc" data-i18n="m.nobile">Vino Nobile di Montepulciano DOCG</div>
+          </div>
+          <div class="menu-item-price">150 / 750 Kč</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Pinot Grigio DOC</div>
+            <div class="menu-item-desc" data-i18n="m.pinot">Veneto, svěží, minerální</div>
+          </div>
+          <div class="menu-item-price">95 / 520 Kč</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Grappa & Limoncello</div>
+            <div class="menu-item-desc" data-i18n="m.grappa">Italské digestivy</div>
+          </div>
+          <div class="menu-item-price">od 120 Kč</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="menu-note reveal" data-i18n="menu.note">
+      🍽️ Menu se mění každý den dle dostupnosti čerstvých surovin. Vyhrazujeme si právo na změny.
+    </p>
+  </div>
+</section>
+
+<!-- ATMOSPHERE QUOTE -->
+<section id="atmosphere">
+  <div class="section-inner">
+    <p class="atm-quote reveal" data-i18n="atm.quote">
+      Skrytý klenot v srdci Prahy, kde každé jídlo vypráví příběh a každá návštěva se stává vzpomínkou.
+    </p>
+    <div class="ornament reveal reveal-delay-1">
+      <div class="ornament-line"></div>
+      <div class="ornament-dot"></div>
+      <div class="ornament-line"></div>
+    </div>
+    <div class="atm-gallery reveal reveal-delay-2">
+      <div class="atm-cell" style="font-size:3.5rem;">🍝<div class="atm-cell-label">PASTA</div></div>
+      <div class="atm-cell">🦞<div class="atm-cell-label">FRUTTI DI MARE</div></div>
+      <div class="atm-cell">🍷<div class="atm-cell-label">VINO</div></div>
+      <div class="atm-cell">🐟<div class="atm-cell-label">PESCE</div></div>
+      <div class="atm-cell">🍮<div class="atm-cell-label">DOLCI</div></div>
     </div>
   </div>
 </section>
 
-<!-- GALLERY -->
-<section id="gallery">
-  <div class="gallery-header reveal">
-    <span class="section-label" data-i18n="gallery_label">Atmosféra</span>
-    <h2 class="section-title" data-i18n="gallery_title">Náš <em>prostor</em></h2>
-  </div>
-  <div class="gallery-grid">
-    <div class="gallery-item reveal">
-      <div class="gallery-placeholder">
-        <div class="gallery-inner">🍝</div>
-        <div class="gallery-overlay"><span data-i18n="g1">Těstoviny</span></div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.1s">
-      <div class="gallery-placeholder">
-        <div class="gallery-inner">🐟</div>
-        <div class="gallery-overlay"><span data-i18n="g2">Mořské plody</span></div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.2s">
-      <div class="gallery-placeholder">
-        <div class="gallery-inner">🍷</div>
-        <div class="gallery-overlay"><span data-i18n="g3">Vína</span></div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.3s">
-      <div class="gallery-placeholder">
-        <div class="gallery-inner">🏛️</div>
-        <div class="gallery-overlay"><span data-i18n="g4">Interiér</span></div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.4s">
-      <div class="gallery-placeholder">
-        <div class="gallery-inner">🍋</div>
-        <div class="gallery-overlay"><span data-i18n="g5">Dezerty</span></div>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- RESERVATION BANNER -->
+<div class="reservation-banner reveal">
+  <span class="section-label" data-i18n="res.label">REZERVACE</span>
+  <h2 class="section-title" style="max-width:500px;margin:8px auto 20px;" data-i18n="res.title">Rezervujte <em>svůj stůl</em></h2>
+  <p style="font-family:'Cormorant Garamond',serif;color:var(--muted);font-size:1.1rem;margin-bottom:32px;" data-i18n="res.text">Doporučujeme rezervaci — restaurace je malá a oblíbená</p>
+  <a href="tel:+420222938132" class="hero-cta"><span>+420 222 938 132</span></a>
+</div>
 
-<!-- CONTACT -->
+<!-- CONTACT + HOURS -->
 <section id="contact">
-  <div class="contact-grid">
-    <div class="reveal-left">
-      <span class="section-label" data-i18n="contact_label">Kde nás najdete</span>
-      <h2 class="contact-info" style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);color:var(--cream);margin-bottom:2rem;">
-        <span data-i18n="contact_title">Přijďte nás <em style="font-style:italic;color:var(--gold)">navštívit</em></span>
-      </h2>
-      <div class="contact-detail">
-        <div class="contact-detail-icon">📍</div>
-        <div class="contact-detail-text">
-          <strong data-i18n="addr_label">Adresa</strong>
-          <span>Jirečkova 1013/11<br>Praha 7 – Holešovice, 170 00</span>
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div>
+        <span class="section-label reveal" data-i18n="contact.label">KONTAKT</span>
+        <h2 class="section-title reveal reveal-delay-1"><em data-i18n="contact.title1">Přijďte</em> <span data-i18n="contact.title2">k nám</span></h2>
+
+        <div class="contact-info-block reveal reveal-delay-2">
+          <span class="contact-label" data-i18n="contact.address">ADRESA</span>
+          <div class="contact-value">Jirečkova 1013/11<br>Praha 7 – Holešovice, 170 00</div>
+        </div>
+        <div class="contact-info-block reveal reveal-delay-3">
+          <span class="contact-label" data-i18n="contact.phone">TELEFON</span>
+          <div class="contact-value"><a href="tel:+420222938132">+420 222 938 132</a></div>
+        </div>
+        <div class="contact-info-block reveal reveal-delay-4">
+          <span class="contact-label" data-i18n="contact.email">EMAIL</span>
+          <div class="contact-value"><a href="mailto:Brogi@seznam.cz">Brogi@seznam.cz</a></div>
+        </div>
+        <div class="contact-info-block reveal reveal-delay-5">
+          <span class="contact-label" data-i18n="contact.transport">DOPRAVA</span>
+          <div class="contact-value" style="font-size:.95rem;color:var(--muted);" data-i18n="contact.transport.text">Metro C – Vltavská · Tram 1, 12, 25 – Letenské náměstí</div>
         </div>
       </div>
-      <div class="contact-detail">
-        <div class="contact-detail-icon">🕐</div>
-        <div class="contact-detail-text">
-          <strong data-i18n="hours_label">Otevírací doba</strong>
-          <span data-i18n="hours_val">Po
 
+      <div>
+        <span class="section-label reveal" data-i18n="hours.label">OTEVÍRACÍ DOBA</span>
+        <h2 class="section-title reveal reveal-delay-1"><em data-i18n="hours.title">Kdy nás</em> <span data-i18n="hours.title2">najdete</span></h2>
+        <table class="hours-table reveal reveal-delay-2">
+          <tr>
+            <td data-i18n="day.mon">Pondělí</td>
+            <td data-i18n="hours.closed">Zavřeno</td>
+          </tr>
+          <tr>
+            <td data-i18n="day.tue">Úterý</td>
+            <td>17:00 – 23:00</td>
+          </tr>
+          <tr>
+            <td data-i18n="day.wed">Středa</td>
+            <td>17:00 – 23:00</td>
+          </tr>
+          <tr>
+            <td data-i18n="day.thu">Čtvrtek</td>
+            <td>17:00 – 23:00</td>
+          </tr>
+          <tr>
+            <td data-i18n="day.fri">Pátek</td>
+            <td>17:00 – 23:30</td>
+          </tr>
+          <tr>
+            <td data-i18n="day.sat">Sobota</td>
+            <td>17:00 – 23:30</td>
+          </tr>
+          <tr>
+            <td data-i18n="day.sun">Neděle</td>
+            <td>17:00 – 22:00</td>
+          </tr>
+        </table>
+        <p style="margin-top:20px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;color:var(--muted);" data-i18n="hours.note">
+          * Doporučujeme rezervaci. Kuchyně se zavírá 30 minut před zavírací dobou.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
 
+<!-- MAP -->
+<section id="map-section">
+  <div class="map-header">
+    <span class="section-label reveal" data-i18n="map.label">NAJDĚTE NÁS</span>
+    <h2 class="section-title reveal reveal-delay-1"><em data-i18n="map.title1">Kde</em> <span data-i18n="map.title2">jsme</span></h2>
+  </div>
+  <div class="map-container">
+    <div class="map-frame reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2559.8!2d14.423209!3d50.0992105!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470b94c526cad01b%3A0x87f1b2be137ace80!2sRistorantino%20da%20Matteo!5e0!3m2!1sen!2scz!4v1"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Ristorantino da Matteo – Google Maps">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Ristorantino <em>da Matteo</em></div>
+  <p class="footer-tagline" data-i18n="footer.tagline">Trocha Itálie na Letné · Praha 7</p>
+  <div class="footer-links">
+    <a href="#about" data-i18n="nav.about">O NÁS</a>
+    <a href="#advantages" data-i18n="nav.advantages">VÝHODY</a>
+    <a href="#menu" data-i18n="nav.menu">MENU</a>
+    <a href="#contact" data-i18n="nav.contact">KONTAKT</a>
+    <a href="#map-section" data-i18n="nav.map">MAPA</a>
+  </div>
+  <p class="footer-copy">© 2025 Ristorantino da Matteo · Jirečkova 11, Praha 7 · +420 222 938 132</p>
+</footer>
+
+<script>
+// ─── TRANSLATIONS ───
+const translations = {
+  cs: {
+    "hero.eyebrow": "ITALSKÁ RESTAURACE · PRAHA 7 · HOLEŠOVICE",
+    "hero.subtitle": "Trocha Itálie na Letné",
+    "hero.cta": "OBJEVIT PŘÍBĚH",
+    "hero.reviews": "recenzí",
+    "hero.scroll": "SCROLL",
+    "about.label": "NÁŠ PŘÍBĚH",
+    "about.quote": '"Každý den nové menu,\npsané rukou, vyprávěné srdcem."',
+    "about.title1": "Autentická",
+    "about.title2": "italská kuchyně",
+    "about.text1": "Rodinný podnik s duší. Každé roční období přináší nové menu sestavované s péčí a respektem k italské tradici. Matteo osobně přichází ke stolu a vysvětluje každý pokrm.",
+    "about.text2": "Čerstvé ryby, mořské plody, kvalitní masa, ručně vyráběná pasta, domácí dezerty. Zelenina z vlastní farmy na Šumavě. Italská vína, grappa, limoncello.",
+    "about.dogs": "🐾 Psi jsou vítáni · 🌿 Zahrada pro děti",
+    "adv.label": "PROČ MY",
+    "adv.title": "Co nás ",
+    "adv1.title": "MENU PSANÉ RUKOU",
+    "adv1.text": "Každý den nový jídelní lístek psaný italsky. Matteo vám ho u stolu přeloží a s vášní popíše každý pokrm.",
+    "adv2.title": "ČERSTVÉ INGREDIENCE",
+    "adv2.text": "Ryby a mořské plody každý den čerstvé. Vlastní zelenina z farmy na Šumavě. Žádné kompromisy v kvalitě.",
+    "adv3.title": "SEZÓNNÍ KUCHYNĚ",
+    "adv3.text": "Menu se mění každou sezónu. Vaříme to, co Itálie právě nabízí – s respektem k přírodě a cyklu roku.",
+    "adv4.title": "ITALSKÁ VÍNA",
+    "adv4.text": "Pečlivě vybraná italská vína, grappa a limoncello. Prosecco, Avignonesi Nobile a mnoho dalších.",
+    "adv5.title": "RODINNÁ ATMOSFÉRA",
+    "adv5.text": "Skrytý klenot Letné. Malý, osobní, útulný. Budete se cítit jako na večeři u přátel – v Itálii.",
+    "adv6.title": "4.7 NA GOOGLE",
+    "adv6.text": "Přes 848 recenzí, nejlepší italská restaurace v Praze podle stovek spokojených hostů z celého světa.",
+    "menu.label": "NABÍDKA",
+    "menu.title1": "Naše",
+    "menu.title2": "menu",
+    "menu.subtitle": "Sezónní degustační menu — každý den jinak. Níže uvádíme typické pokrmy.",
+    "tab.antipasti": "ANTIPASTI",
+    "tab.pasta": "PASTA",
+    "tab.secondi": "SECONDI",
+    "tab.dolci": "DOLCI",
+    "tab.vino": "VINO",
+    "m.octopus": "Carpaccio z chobotnice, kapary, citron",
+    "m.tuna": "Čerstvý tuňák, toskánské fazole",
+    "m.burrata": "Čerstvá burrata, rajčata, bazalka, olivový olej",
+    "m.misto": "Výběr italských studených předkrmů",
+    "m.carbonara": "Vejce, pecorino, guanciale, černý pepř — originál",
+    "m.ragu": "Domácí pasta, pomalu vařené hovězí, Bolognese",
+    "m.seafood": "Čerstvé mořské plody, bílé víno, chili, petržel",
+    "m.ravioli": "Ručně vyráběné ravioli, ricotta, špenát, máslo, šalvěj",
+    "m.branzino": "Pečený mořský vlk, bylinky, olivový olej, citrón",
+    "m.filetto": "Hovězí svíčková, omáčka z červeného vína, pečená zelenina",
+    "m.gamberi": "Grilované krevety na česneku s bylinkami",
+    "m.saltimbocca": "Telecí, prosciutto, šalvěj, bílé víno",
+    "m.tiramisu": "Domácí tiramisu podle receptu Mattea",
+    "m.pannacotta": "Panna cotta s karamelem a sezonním ovocem",
+    "m.cannoli": "Sicilské cannoli s ricottou a pistáciemi",
+    "m.gelato": "Domácí zmrzlina, výběr chutí",
+    "m.prosecco": "Sklenka / láhev",
+    "m.nobile": "Vino Nobile di Montepulciano DOCG",
+    "m.pinot": "Veneto, svěží, minerální",
+    "m.grappa": "Italské digestivy",
+    "menu.note": "🍽️ Menu se mění každý den dle dostupnosti čerstvých surovin. Vyhrazujeme si právo na změny.",
+    "atm.quote": "Skrytý klenot v srdci Prahy, kde každé jídlo vypráví příběh a každá návštěva se stává vzpomínkou.",
+    "res.label": "REZERVACE",
+    "res.title": "Rezervujte ",
+    "res.text": "Doporučujeme rezervaci — restaurace je malá a oblíbená",
+    "contact.label": "KONTAKT",
+    "contact.title1": "Přijďte",
+    "contact.title2": "k nám",
+    "contact.address": "ADRESA",
+    "contact.phone": "TELEFON",
+    "contact.email": "EMAIL",
+    "contact.transport": "DOPRAVA",
+    "contact.transport.text": "Metro C – Vltavská · Tram 1, 12, 25 – Letenské náměstí",
+    "hours.label": "OTEVÍRACÍ DOBA",
+    "hours.title": "Kdy nás",
+    "hours.title2": "najdete",
+    "day.mon": "Pondělí",
+    "day.tue": "Úterý",
+    "day.wed": "Středa",
+    "day.thu": "Čtvrtek",
+    "day.fri": "Pátek",
+    "day.sat": "Sobota",
+    "day.sun": "Neděle",
+    "hours.closed": "Zavřeno",
+    "hours.note": "* Doporučujeme rezervaci. Kuchyně se zavírá 30 minut před zavírací dobou.",
+    "map.label": "NAJDĚTE NÁS",
+    "map.title1": "Kde",
+    "map.title2": "jsme",
+    "footer.tagline": "Trocha Itálie na Letné · Praha 7",
+    "nav.about": "O NÁS",
+    "nav.advantages": "VÝHODY",
+    "nav.menu": "MENU",
+    "nav.contact": "KONTAKT",
+    "nav.map": "MAPA"
+  },
+  en: {
+    "hero.eyebrow": "ITALIAN RESTAURANT · PRAGUE 7 · HOLEŠOVICE",
+    "hero.subtitle": "A Taste of Italy on Letná",
+    "hero.cta": "DISCOVER OUR STORY",
+    "hero.reviews": "reviews",
+    "hero.scroll": "SCROLL",
+    "about.label": "OUR STORY",
+    "about.quote": '"Every day a new menu,\nwritten by hand, told from the heart."',
+    "about.title1": "Authentic",
+    "about.title2": "Italian cuisine",
+    "about.text1": "A family restaurant with soul. Each season brings a new menu crafted with care and respect for Italian tradition. Matteo comes to your table personally and describes every dish.",
+    "about.text2": "Fresh fish, seafood, premium meats, handmade pasta, homemade desserts. Vegetables from our own farm in Šumava. Italian wines, grappa, limoncello.",
+    "about.dogs": "🐾 Dogs welcome · 🌿 Garden for children",
+    "adv.label": "WHY US",
+    "adv.title": "What sets us ",
+    "adv1.title": "HANDWRITTEN MENU",
+    "adv1.text": "A new handwritten menu every day in Italian. Matteo translates it at your table and passionately describes each dish.",
+    "adv2.title": "FRESH INGREDIENTS",
+    "adv2.text": "Fish and seafood fresh every day. Own vegetables from our farm in Šumava. No compromises on quality.",
+    "adv3.title": "SEASONAL CUISINE",
+    "adv3.text": "The menu changes every season. We cook what Italy offers — with respect for nature and the cycle of the year.",
+    "adv4.title": "ITALIAN WINES",
+    "adv4.text": "Carefully selected Italian wines, grappa and limoncello. Prosecco, Avignonesi Nobile and many more.",
+    "adv5.title": "FAMILY ATMOSPHERE",
+    "adv5.text": "A hidden gem of Letná. Small, personal, cozy. You'll feel like dining with friends — in Italy.",
+    "adv6.title": "4.7 ON GOOGLE",
+    "adv6.text": "Over 848 reviews, Prague's best Italian restaurant according to hundreds of satisfied guests worldwide.",
+    "menu.label": "MENU",
+    "menu.title1": "Our",
+    "menu.title2": "menu",
+    "menu.subtitle": "Seasonal tasting menu — different every day. Below are typical dishes.",
+    "tab.antipasti": "STARTERS",
+    "tab.pasta": "PASTA",
+    "tab.secondi": "MAINS",
+    "tab.dolci": "DESSERTS",
+    "tab.vino": "WINE",
+    "m.octopus": "Octopus carpaccio, capers, lemon",
+    "m.tuna": "Fresh tuna, Tuscan beans",
+    "m.burrata": "Fresh burrata, tomatoes, basil, olive oil",
+    "m.misto": "Selection of Italian cold starters",
+    "m.carbonara": "Egg, pecorino, guanciale, black pepper — the original",
+    "m.ragu": "Homemade pasta, slow-cooked beef, Bolognese",
+    "m.seafood": "Fresh seafood, white wine, chili, parsley",
+    "m.ravioli": "Handmade ravioli, ricotta, spinach, butter, sage",
+    "m.branzino": "Roasted sea bass, herbs, olive oil, lemon",
+    "m.filetto": "Beef tenderloin, red wine sauce, roasted vegetables",
+    "m.gamberi": "Grilled prawns with garlic and herbs",
+    "m.saltimbocca": "Veal, prosciutto, sage, white wine",
+    "m.tiramisu": "Homemade tiramisu, Matteo's own recipe",
+    "m.pannacotta": "Panna cotta with caramel and seasonal fruit",
+    "m.cannoli": "Sicilian cannoli with ricotta and pistachios",
+    "m.gelato": "Homemade ice cream, choice of flavours",
+    "m.prosecco": "Glass / bottle",
+    "m.nobile": "Vino Nobile di Montepulciano DOCG",
+    "m.pinot": "Veneto, fresh, mineral",
+    "m.grappa": "Italian digestifs",
+    "menu.note": "🍽️ Menu changes daily according to fresh ingredient availability.",
+    "atm.quote": "A hidden gem in the heart of Prague, where every dish tells a story and every visit becomes a memory.",
+    "res.label": "RESERVATION",
+    "res.title": "Reserve your ",
+    "res.text": "We recommend booking — the restaurant is small and popular",
+    "contact.label": "CONTACT",
+    "contact.title1": "Come",
+    "contact.title2": "find us",
+    "contact.address": "ADDRESS",
+    "contact.phone": "PHONE",
+    "contact.email": "EMAIL",
+    "contact.transport": "TRANSPORT",
+    "contact.transport.text": "Metro C – Vltavská · Tram 1, 12, 25 – Letenské náměstí",
+    "hours.label": "OPENING HOURS",
+    "hours.title": "When to",
+    "hours.title2": "find us",
+    "day.mon": "Monday",
+    "day.tue": "Tuesday",
+    "day.wed": "Wednesday",
+    "day.thu": "Thursday",
+    "day.fri": "Friday",
+    "day.sat": "Saturday",
+    "day.sun": "Sunday",
+    "hours.closed": "Closed",
+    "hours.note": "* Reservation recommended. Kitchen closes 30 minutes before closing time.",
+    "map.label": "FIND US",
+    "map.title1": "Where",
+    "map.title2": "we are",
+    "footer.tagline": "A Taste of Italy on Letná · Prague 7",
+    "nav.about": "ABOUT",
+    "nav.advantages": "WHY US",
+    "nav.menu": "MENU",
+    "nav.contact": "CONTACT",
+    "nav.map": "MAP"
+  },
+  de: {
+    "hero.eyebrow": "ITALIENISCHES RESTAURANT · PRAG 7 · HOLEŠOVICE",
+    "hero.subtitle": "Ein Stück Italien auf der Letná",
+    "hero.cta": "UNSERE GESCHICHTE",
+    "hero.reviews": "Bewertungen",
+    "hero.scroll": "SCROLL",
+    "about.label": "UNSERE GESCHICHTE",
+    "about.quote": '"Jeden Tag eine neue Speisekarte,\nhandgeschrieben, von Herzen erzählt."',
+    "about.title1": "Authentische",
+    "about.title2": "italienische Küche",
+    "about.text1": "Ein Familienrestaurant mit Seele. Jede Jahreszeit bringt eine neue Speisekarte, mit Sorgfalt und Respekt für die italienische Tradition. Matteo kommt persönlich an Ihren Tisch und beschreibt jedes Gericht.",
+    "about.text2": "Frischer Fisch, Meeresfrüchte, hochwertiges Fleisch, handgemachte Pasta, hausgemachte Desserts. Gemüse vom eigenen Bauernhof im Böhmerwald. Italienische Weine, Grappa, Limoncello.",
+    "about.dogs": "🐾 Hunde willkommen · 🌿 Garten für Kinder",
+    "adv.label": "WARUM WIR",
+    "adv.title": "Was uns ",
+    "adv1.title": "HANDGESCHRIEBENE KARTE",
+    "adv1.text": "Täglich eine neue handgeschriebene Speisekarte auf Italienisch. Matteo übersetzt und beschreibt leidenschaftlich jedes Gericht.",
+    "adv2.title": "FRISCHE ZUTATEN",
+    "adv2.text": "Fisch und Meeresfrüchte täglich frisch. Eigenes Gemüse vom Bauernhof. Keine Kompromisse bei der Qualität.",
+    "adv3.title": "SAISONALE KÜCHE",
+    "adv3.text": "Die Speisekarte wechselt jede Saison. Wir kochen, was Italien gerade bietet — mit Respekt vor der Natur.",
+    "adv4.title": "ITALIENISCHE WEINE",
+    "adv4.text": "Sorgfältig ausgewählte italienische Weine, Grappa und Limoncello. Prosecco, Avignonesi Nobile und vieles mehr.",
+    "adv5.title": "FAMILIÄRE ATMOSPHÄRE",
+    "adv5.text": "Ein verstecktes Juwel der Letná. Klein, persönlich, gemütlich. Sie fühlen sich wie beim Abendessen mit Freunden — in Italien.",
+    "adv6.title": "4.7 BEI GOOGLE",
+    "adv6.text": "Über 848 Bewertungen, Prags bestes italienisches Restaurant laut hunderten zufriedener Gäste weltweit.",
+    "menu.label": "SPEISEKARTE",
+    "menu.title1": "Unsere",
+    "menu.title2": "Küche",
+    "menu.subtitle": "Saisonales Menü — jeden Tag anders. Unten finden Sie typische Gerichte.",
+    "tab.antipasti": "VORSPEISEN",
+    "tab.pasta": "PASTA",
+    "tab.secondi": "HAUPTGANG",
+    "tab.dolci": "DESSERTS",
+    "tab.vino": "WEIN",
+    "m.octopus": "Tintenfisch-Carpaccio, Kapern, Zitrone",
+    "m.tuna": "Frischer Thunfisch, toskanische Bohnen",
+    "m.burrata": "Frische Burrata, Tomaten, Basilikum, Olivenöl",
+    "m.misto": "Auswahl italienischer kalter Vorspeisen",
+    "m.carbonara": "Ei, Pecorino, Guanciale, schwarzer Pfeffer — das Original",
+    "m.ragu": "Hausgemachte Pasta, geschmortes Rindfleisch, Bolognese",
+    "m.seafood": "Frische Meeresfrüchte, Weißwein, Chili, Petersilie",
+    "m.ravioli": "Handgemachte Ravioli, Ricotta, Spinat, Butter, Salbei",
+    "m.branzino": "Gerösteter Wolfsbarsch, Kräuter, Olivenöl, Zitrone",
+    "m.filetto": "Rinderfilet, Rotweinsoße, geröstetes Gemüse",
+    "m.gamberi": "Gegrillte Garnelen mit Knoblauch und Kräutern",
+    "m.saltimbocca": "Kalbfleisch, Prosciutto, Salbei, Weißwein",
+    "m.tiramisu": "Hausgemachtes Tiramisu nach Matteos Rezept",
+    "m.pannacotta": "Panna cotta mit Karamell und Saisonfrüchten",
+    "m.cannoli": "Sizilianische Cannoli mit Ricotta und Pistazien",
+    "m.gelato": "Hausgemachtes Eis, Auswahl an Sorten",
+    "m.prosecco": "Glas / Flasche",
+    "m.nobile": "Vino Nobile di Montepulciano DOCG",
+    "m.pinot": "Venetien, frisch, mineralisch",
+    "m.grappa": "Italienische Digestifs",
+    "menu.note": "🍽️ Das Menü ändert sich täglich je nach Verfügbarkeit frischer Zutaten.",
+    "atm.quote": "Ein verborgenes Juwel im Herzen Prags, wo jedes Gericht eine Geschichte erzählt und jeder Besuch zur Erinnerung wird.",
+    "res.label": "RESERVIERUNG",
+    "res.title": "Reservieren Sie ",
+    "res.text": "Wir empfehlen eine Reservierung — das Restaurant ist klein und beliebt",
+    "contact.label": "KONTAKT",
+    "contact.title1": "Besuchen",
+    "contact.title2": "Sie uns",
+    "contact.address": "ADRESSE",
+    "contact.phone": "TELEFON",
+    "contact.email": "E-MAIL",
+    "contact.transport": "ANREISE",
+    "contact.transport.text": "U-Bahn C – Vltavská · Straßenbahn 1, 12, 25 – Letenské náměstí",
+    "hours.label": "ÖFFNUNGSZEITEN",
+    "hours.title": "Wann Sie",
+    "hours.title2": "uns finden",
+    "day.mon": "Montag",
+    "day.tue": "Dienstag",
+    "day.wed": "Mittwoch",
+    "day.thu": "Donnerstag",
+    "day.fri": "Freitag",
+    "day.sat": "Samstag",
+    "day.sun": "Sonntag",
+    "hours.closed": "Geschlossen",
+    "hours.note": "* Reservierung empfohlen. Die Küche schließt 30 Minuten vor der Schließungszeit.",
+    "map.label": "SO FINDEN SIE UNS",
+    "map.title1": "Wo",
+    "map.title2": "wir sind",
+    "footer.tagline": "Ein Stück Italien auf der Letná · Prag 7",
+    "nav.about": "ÜBER UNS",
+    "nav.advantages": "WARUM WIR",
+    "nav.menu": "SPEISEKARTE",
+    "nav.contact": "KONTAKT",
+    "nav.map": "KARTE"
+  },
+  ru: {
+    "hero.eyebrow": "ИТАЛЬЯНСКИЙ РЕСТОРАН · ПРАГА 7 · ГОЛЕШОВИЦЕ",
+    "hero.subtitle": "Кусочек Италии на Летне",
+    "hero.cta": "НАША ИСТОРИЯ",
+    "hero.reviews": "отзывов",
+    "hero.scroll": "ВНИЗ",
+    "about.label": "НАША ИСТОРИЯ",
+    "about.quote": '"Каждый день новое меню,\nнаписанное вручную, рассказанное от сердца."',
+    "about.title1": "Аутентичная",
+    "about.title2": "итальянская кухня",
+    "about.text1": "Семейный ресторан с душой. Каждый сезон — новое меню, составленное с заботой и уважением к итальянским традициям. Маттео лично подходит к вашему столу и рассказывает о каждом блюде.",
+    "about.text2": "Свежая рыба, морепродукты, качественное мясо, паста ручной работы, домашние десерты. Овощи с собственной фермы. Итальянские вина, граппа, лимончелло.",
+    "about.dogs": "🐾 Собаки приветствуются · 🌿 Сад для детей",
+    "adv.label": "ПОЧЕМУ МЫ",
+    "adv.title": "Что нас ",
+    "adv1.title": "РУКОПИСНОЕ МЕНЮ",
+    "adv1.text": "Каждый день новое меню, написанное от руки по-итальянски. Маттео переводит его за вашим столом и с страстью описывает каждое блюдо.",
+    "adv2.title": "СВЕЖИЕ ПРОДУКТЫ",
+    "adv2.text": "Рыба и морепродукты — каждый день свежие. Собственные овощи с фермы. Никаких компромиссов в качестве.",
+    "adv3.title": "СЕЗОННАЯ КУХНЯ",
+    "adv3.text": "Меню меняется каждый сезон. Мы готовим то, что предлагает Италия — с уважением к природе и циклу года.",
+    "adv4.title": "ИТАЛЬЯНСКИЕ ВИНА",
+    "adv4.text": "Тщательно отобранные итальянские вина, граппа и лимончелло. Просекко, Авиньонези Нобиле и многое другое.",
+    "adv5.title": "ДОМАШНЯЯ АТМОСФЕРА",
+    "adv5.text": "Скрытый жемчуг Летны. Маленький, уютный, семейный. Вы почувствуете себя на ужине у друзей — в Италии.",
+    "adv6.title": "4.7 НА GOOGLE",
+    "adv6.text": "Более 848 отзывов, лучший итальянский ресторан в Праге по мнению сотен гостей со всего мира.",
+    "menu.label": "МЕНЮ",
+    "menu.title1": "Наше",
+    "menu.title2": "меню",
+    "menu.subtitle": "Сезонное дегустационное меню — каждый день разное. Ниже представлены типичные блюда.",
+    "tab.antipasti": "ЗАКУСКИ",
+    "tab.pasta": "ПАСТА",
+    "tab.secondi": "ОСНОВНЫЕ",
+    "tab.dolci": "ДЕСЕРТЫ",
+    "tab.vino": "ВИНО",
+    "m.octopus": "Карпаччо из осьминога, каперсы, лимон",
+    "m.tuna": "Свежий тунец, тосканская фасоль",
+    "m.burrata": "Свежая буррата, помидоры, базилик, оливковое масло",
+    "m.misto": "Ассорти итальянских холодных закусок",
+    "m.carbonara": "Яйцо, пекорино, гуанчале, чёрный перец — оригинал",
+    "m.ragu": "Домашняя паста, тушёная говядина, Болоньезе",
+    "m.seafood": "Свежие морепродукты, белое вино, чили, петрушка",
+    "m.ravioli": "Равиоли ручной работы, рикотта, шпинат, масло, шалфей",
+    "m.branzino": "Запечённый морской окунь, зелень, оливковое масло, лимон",
+    "m.filetto": "Говяжья вырезка, соус из красного вина, запечённые овощи",
+    "m.gamberi": "Гриль-креветки с чесноком и зеленью",
+    "m.saltimbocca": "Телятина, прошутто, шалфей, белое вино",
+    "m.tiramisu": "Домашнее тирамису по рецепту Маттео",
+    "m.pannacotta": "Панна котта с карамелью и сезонными фруктами",
+    "m.cannoli": "Сицилийские канноли с рикоттой и фисташками",
+    "m.gelato": "Домашнее мороженое, выбор вкусов",
+    "m.prosecco": "Бокал / бутылка",
+    "m.nobile": "Vino Nobile di Montepulciano DOCG",
+    "m.pinot": "Венето, свежее, минеральное",
+    "m.grappa": "Итальянские дижестивы",
+    "menu.note": "🍽️ Меню меняется ежедневно в зависимости от наличия свежих ингредиентов.",
+    "atm.quote": "Скрытая жемчужина в сердце Праги, где каждое блюдо рассказывает историю и каждый визит становится воспоминанием.",
+    "res.label": "БРОНИРОВАНИЕ",
+    "res.title": "Забронируйте ",
+    "res.text": "Рекомендуем бронировать столик — ресторан маленький и популярный",
+    "contact.label": "КОНТАКТЫ",
+    "contact.title1": "Приходите",
+    "contact.title2": "к нам",
+    "contact.address": "АДРЕС",
+    "contact.phone": "ТЕЛЕФОН",
+    "contact.email": "EMAIL",
+    "contact.transport": "КАК ДОБРАТЬСЯ",
+    "contact.transport.text": "Метро C – Vltavská · Трамвай 1, 12, 25 – Letenské náměstí",
+    "hours.label": "ЧАСЫ РАБОТЫ",
+    "hours.title": "Когда",
+    "hours.title2": "нас найти",
+    "day.mon": "Понедельник",
+    "day.tue": "Вторник",
+    "day.wed": "Среда",
+    "day.thu": "Четверг",
+    "day.fri": "Пятница",
+    "day.sat": "Суббота",
+    "day.sun": "Воскресенье",
+    "hours.closed": "Закрыто",
+    "hours.note": "* Рекомендуем бронирование. Кухня закрывается за 30 минут до закрытия.",
+    "map.label": "КАК НАС НАЙТИ",
+    "map.title1": "Где",
+    "map.title2": "мы находимся",
+    "footer.tagline": "Кусочек Италии на Летне · Прага 7",
+    "nav.about": "О НАС",
+    "nav.advantages": "ПОЧЕМУ МЫ",
+    "nav.menu": "МЕНЮ",
+    "nav.contact": "КОНТАКТЫ",
+    "nav.map": "КАРТА"
+  }
+};
+
+let currentLang = 'cs';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+}
+
+// ─── LOADER ───
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 1800);
+});
+
+// ─── MENU TABS ───
+function showTab(tab) {
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ─── REVEAL ON SCROLL ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── HIDE NAV ON SCROLL UP ───
+let lastY = 0;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const nav = document.getElementById('lang-bar');
+  if (y > lastY && y > 80) {
+    nav.classList.add('hidden');
+  } else {
+    nav.classList.remove('hidden');
+  }
+  lastY = y;
+}, { passive: true });
+</script>
+</body>
+</html>
